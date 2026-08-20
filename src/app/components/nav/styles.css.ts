@@ -52,7 +52,9 @@ const NavItemBase = style({
   backgroundColor: Container,
   color: OnContainer,
   outline: 'none',
-  minHeight: toRem(36),
+  minHeight: toRem(40),
+  borderRadius: config.radii.R400,
+  transition: 'background-color 160ms ease, transform 160ms ease',
 
   selectors: {
     '&:hover, &:focus-visible': {
@@ -104,14 +106,19 @@ export const NavItem = recipe({
 
 export type RoomSelectorVariants = RecipeVariants<typeof NavItem>;
 export const NavItemContent = style({
-  paddingLeft: config.space.S200,
-  paddingRight: config.space.S300,
+  paddingInlineStart: config.space.S200,
+  paddingInlineEnd: config.space.S300,
   height: 'inherit',
   minWidth: 0,
   flexGrow: 1,
   display: 'flex',
   alignItems: 'center',
   fontWeight: config.fontWeight.W500,
+  '@media': {
+    'screen and (max-width: 750px)': {
+      minHeight: toRem(48),
+    },
+  },
 
   selectors: {
     '&:hover': {
@@ -124,5 +131,5 @@ export const NavItemContent = style({
 });
 
 export const NavItemOptions = style({
-  paddingRight: config.space.S200,
+  paddingInlineEnd: config.space.S200,
 });

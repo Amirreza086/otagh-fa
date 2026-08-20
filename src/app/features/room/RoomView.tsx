@@ -98,7 +98,11 @@ export function RoomView({ room, eventId }: { room: Room; eventId?: string }) {
         <RoomViewTyping room={room} />
       </Box>
       <Box shrink="No" direction="Column">
-        <div style={{ padding: `0 ${config.space.S400}` }}>
+        <div
+          style={{
+            padding: `0 ${config.space.S400} calc(${config.space.S200} + env(safe-area-inset-bottom, 0px))`,
+          }}
+        >
           {tombstoneEvent ? (
             <RoomTombstone
               roomId={roomId}

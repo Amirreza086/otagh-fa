@@ -12,7 +12,7 @@ import classNames from 'classnames';
 
 import { AuthFooter } from './AuthFooter';
 import * as css from './styles.css';
-import * as PatternsCss from '../../styles/Patterns.css';
+
 import {
   clientAllowedServer,
   clientDefaultServer,
@@ -124,7 +124,7 @@ export function AuthLayout() {
   return (
     <Scroll variant="Background" visibility="Hover" size="300" hideTrack>
       <Box
-        className={classNames(css.AuthLayout, PatternsCss.BackgroundDotPattern)}
+        className={classNames(css.AuthLayout)}
         direction="Column"
         alignItems="Center"
         justifyContent="SpaceBetween"

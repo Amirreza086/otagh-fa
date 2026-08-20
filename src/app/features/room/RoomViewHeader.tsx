@@ -25,7 +25,7 @@ import { JoinRule, Room } from 'matrix-js-sdk';
 import { useAtomValue } from 'jotai';
 
 import { useStateEvent } from '../../hooks/useStateEvent';
-import { PageHeader } from '../../components/page';
+import { PageBackButton, PageHeader } from '../../components/page';
 import { RoomAvatar, RoomIcon } from '../../components/room-avatar';
 import { UseStateProvider } from '../../components/UseStateProvider';
 import { RoomTopicViewer } from '../../components/room-topic-viewer';
@@ -215,7 +215,8 @@ export function RoomViewHeader() {
   return (
     <PageHeader>
       <Box grow="Yes" gap="300">
-        <Box grow="Yes" alignItems="Center" gap="300">
+        <Box grow="Yes" alignItems="Center" gap="200">
+          <PageBackButton />
           <Avatar size="300">
             <RoomAvatar
               roomId={room.roomId}

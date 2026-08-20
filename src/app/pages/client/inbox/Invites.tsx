@@ -17,7 +17,13 @@ import {
 import { useAtomValue } from 'jotai';
 import FocusTrap from 'focus-trap-react';
 import { MatrixError, Room } from 'matrix-js-sdk';
-import { Page, PageContent, PageContentCenter, PageHeader } from '../../../components/page';
+import {
+  Page,
+  PageBackButton,
+  PageContent,
+  PageContentCenter,
+  PageHeader,
+} from '../../../components/page';
 import { useDirectInvites, useRoomInvites, useSpaceInvites } from '../../../state/hooks/inviteList';
 import { useMatrixClient } from '../../../hooks/useMatrixClient';
 import { allInvitesAtom } from '../../../state/room-list/inviteList';

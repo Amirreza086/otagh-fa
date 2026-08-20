@@ -1,7 +1,13 @@
 import React, { useRef } from 'react';
 import { Box, Icon, Icons, Text, Scroll } from 'folds';
 import { useAtomValue } from 'jotai';
-import { Page, PageContent, PageContentCenter, PageHeader } from '../../../components/page';
+import {
+  Page,
+  PageBackButton,
+  PageContent,
+  PageContentCenter,
+  PageHeader,
+} from '../../../components/page';
 import { MessageSearch } from '../../../features/message-search';
 import { useSpace } from '../../../hooks/useSpace';
 import { useRecursiveChildRoomScopeFactory, useSpaceChildren } from '../../../state/hooks/roomList';
@@ -26,11 +32,14 @@ export function SpaceSearch() {
   return (
     <Page>
       <PageHeader>
-        <Box grow="Yes" justifyContent="Center" alignItems="Center" gap="200">
-          <Icon size="400" src={Icons.Search} />
-          <Text size="H3" truncate>
-            جست و جو پیام
-          </Text>
+        <Box grow="Yes" alignItems="Center" gap="200">
+          <PageBackButton />
+          <Box grow="Yes" justifyContent="Center" alignItems="Center" gap="200">
+            <Icon size="400" src={Icons.Search} />
+            <Text size="H3" truncate>
+              جست‌وجوی پیام
+            </Text>
+          </Box>
         </Box>
       </PageHeader>
       <Box style={{ position: 'relative' }} grow="Yes">

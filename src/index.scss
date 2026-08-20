@@ -2,8 +2,8 @@
 
 @font-face {
   font-family: Vazir;
-  src: url('../public/font/Vazir.woff2'),
-    url('../public/font/Vazir.ttf');
+  src: url('../public/font/Vazir.woff2') format('woff2'),
+    url('../public/font/Vazir.ttf') format('truetype');
   font-display: swap;
 }
 
@@ -16,20 +16,20 @@
 
 :root {
   /* background color | --bg-[background type]: value */
-  --bg-surface: #ffffff;
-  --bg-surface-transparent: #ffffff00;
-  --bg-surface-low: #f6f6f6;
-  --bg-surface-low-transparent: #f6f6f600;
-  --bg-surface-extra-low: #f6f6f6;
-  --bg-surface-extra-low-transparent: #f6f6f600;
-  --bg-surface-hover: rgba(0, 0, 0, 3%);
-  --bg-surface-active: rgba(0, 0, 0, 5%);
-  --bg-surface-border: rgba(0, 0, 0, 6%);
+  --bg-surface: #f7fbfa;
+  --bg-surface-transparent: #f7fbfa00;
+  --bg-surface-low: #eef4f2;
+  --bg-surface-low-transparent: #eef4f200;
+  --bg-surface-extra-low: #e7eeec;
+  --bg-surface-extra-low-transparent: #e7eeec00;
+  --bg-surface-hover: rgba(15, 118, 110, 6%);
+  --bg-surface-active: rgba(15, 118, 110, 10%);
+  --bg-surface-border: rgba(15, 40, 36, 8%);
 
-  --bg-primary: rgb(18, 69, 168);
-  --bg-primary-hover: rgba(18, 69, 168, 80%);
-  --bg-primary-active: rgba(18, 69, 168, 70%);
-  --bg-primary-border: rgba(18, 69, 168, 38%);
+  --bg-primary: rgb(15, 118, 110);
+  --bg-primary-hover: rgba(15, 118, 110, 80%);
+  --bg-primary-active: rgba(15, 118, 110, 70%);
+  --bg-primary-border: rgba(15, 118, 110, 38%);
 
   --bg-positive: rgb(1, 115, 67);
   --bg-positive-hover: rgba(1, 115, 67, 8%);
@@ -75,7 +75,7 @@
   --tc-danger-low: rgba(157, 15, 15, 60%);
 
   --tc-code: #e62498;
-  --tc-link: hsl(213deg 100% 45%);
+  --tc-link: hsl(173deg 80% 28%);
   --tc-tooltip: white;
   --tc-badge: white;
 
@@ -136,7 +136,7 @@
   --bs-danger-outline: 0 0 0 2px var(--bg-danger-border);
 
   /* border */
-  --bo-radius: 8px;
+  --bo-radius: 12px;
 
   /* font styles: font-size, letter-spacing, line-hight */
   --fs-h1: 36px;
@@ -200,37 +200,37 @@
   --fluid-slide-up: cubic-bezier(0.13, 0.56, 0.25, 0.99);
 
   --font-emoji: 'Twemoji_DISABLED';
-  --font-primary: 'InterVariable', var(--font-emoji), sans-serif;
-  --font-secondary: 'InterVariable', var(--font-emoji), sans-serif;
+  --font-primary: 'Vazir', 'InterVariable', var(--font-emoji), sans-serif;
+  --font-secondary: 'Vazir', 'InterVariable', var(--font-emoji), sans-serif;
 }
 
 .silver-theme {
   /* background color | --bg-[background type]: value */
-  --bg-surface: hsl(0, 0%, 95%);
-  --bg-surface-transparent: hsla(0, 0%, 95%, 0);
-  --bg-surface-low: hsl(0, 0%, 91%);
-  --bg-surface-low-transparent: hsla(0, 0%, 91%, 0);
-  --bg-surface-extra-low: hsl(0, 0%, 91%);
-  --bg-surface-extra-low-transparent: hsla(0, 0%, 91%, 0);
+  --bg-surface: #f7fbfa;
+  --bg-surface-transparent: #f7fbfa00;
+  --bg-surface-low: #e7eeec;
+  --bg-surface-low-transparent: #e7eeec00;
+  --bg-surface-extra-low: #dce6e3;
+  --bg-surface-extra-low-transparent: #dce6e300;
 }
 
 .dark-theme,
 .butter-theme {
   /* background color | --bg-[background type]: value */
-  --bg-surface: #262626;
-  --bg-surface-transparent: #26262600;
-  --bg-surface-low: #1a1a1a;
-  --bg-surface-low-transparent: #1a1a1a00;
-  --bg-surface-extra-low: #1a1a1a;
-  --bg-surface-extra-low-transparent: #1a1a1a00;
-  --bg-surface-hover: #333333;
-  --bg-surface-active: #404040;
-  --bg-surface-border: #404040;
+  --bg-surface: #12201e;
+  --bg-surface-transparent: #12201e00;
+  --bg-surface-low: #0b1413;
+  --bg-surface-low-transparent: #0b141300;
+  --bg-surface-extra-low: #0b1413;
+  --bg-surface-extra-low-transparent: #0b141300;
+  --bg-surface-hover: #1a2b28;
+  --bg-surface-active: #243834;
+  --bg-surface-border: #243834;
 
-  --bg-primary: rgb(189, 182, 236);
-  --bg-primary-hover: rgba(189, 182, 236, 0.8);
-  --bg-primary-active: rgba(189, 182, 236, 70%);
-  --bg-primary-border: rgba(189, 182, 236, 38%);
+  --bg-primary: rgb(94, 234, 212);
+  --bg-primary-hover: rgba(94, 234, 212, 0.8);
+  --bg-primary-active: rgba(94, 234, 212, 70%);
+  --bg-primary-border: rgba(94, 234, 212, 38%);
 
   --bg-positive: rgb(133, 224, 186);
   --bg-positive-hover: rgba(133, 224, 186, 8%);
@@ -276,7 +276,7 @@
   --tc-danger-low: rgba(230, 157, 157, 60%);
 
   --tc-code: #e565b1;
-  --tc-link: hsl(213deg 100% 80%);
+  --tc-link: hsl(168deg 76% 72%);
   --tc-badge: black;
 
   /* system icons | --ic-[background type]-[priority]: value */
@@ -333,7 +333,7 @@
   --fw-medium: 450;
   --fw-bold: 550;
 
-  --font-secondary: 'InterVariable', var(--font-emoji), sans-serif;
+  --font-secondary: 'Vazir', 'InterVariable', var(--font-emoji), sans-serif;
 }
 
 .butter-theme {

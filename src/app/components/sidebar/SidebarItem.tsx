@@ -2,6 +2,7 @@ import classNames from 'classnames';
 import { as, Avatar, Text, Tooltip, TooltipProvider, toRem } from 'folds';
 import React, { ComponentProps, ReactNode, RefCallback } from 'react';
 import * as css from './Sidebar.css';
+import { ScreenSize, useScreenSizeContext } from '../../hooks/useScreenSize';
 
 export const SidebarItem = as<'div', css.SidebarItemVariants>(
   ({ as: AsSidebarAvatarBox = 'div', className, active, ...props }, ref) => (
@@ -30,6 +31,8 @@ export function SidebarItemTooltip({
   tooltip?: ReactNode | string;
   children: (triggerRef: RefCallback<HTMLElement | SVGElement>) => ReactNode;
 }) {
+  const screenSize = useScreenSizeContext();
+
   if (!tooltip) {
     return children(() => undefined);
   }
@@ -37,7 +40,7 @@ export function SidebarItemTooltip({
   return (
     <TooltipProvider
       delay={400}
-      position="Right"
+      position={screenSize === ScreenSize.Mobile ? 'Top' : 'Right'}
       tooltip={
         <Tooltip style={{ maxWidth: toRem(280) }}>
           <Text size="H5">{tooltip}</Text>

@@ -12,15 +12,25 @@ import {
 } from '../../components/sidebar';
 import { DirectTab, HomeTab, SpaceTabs, InboxTab, ExploreTab, UserTab } from './sidebar';
 import { openCreateRoom, openSearch } from '../../../client/action/navigation';
+import { ScreenSize, useScreenSizeContext } from '../../hooks/useScreenSize';
 
 export function SidebarNav() {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const screenSize = useScreenSizeContext();
+  const isMobile = screenSize === ScreenSize.Mobile;
 
   return (
     <Sidebar>
       <SidebarContent
         scrollable={
-          <Scroll ref={scrollRef} variant="Background" size="0">
+          <Scroll
+            ref={scrollRef}
+            variant="Background"
+            size="0"
+            direction={isMobile ? 'Horizontal' : 'Vertical'}
+            visibility="Hover"
+            hideTrack
+          >
             <SidebarStack>
               <HomeTab />
               <DirectTab />

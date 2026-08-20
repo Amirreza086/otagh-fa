@@ -90,7 +90,7 @@ export function DirectTab() {
   };
   return (
     <SidebarItem active={directSelected}>
-      <SidebarItemTooltip tooltip="Direct Messages">
+      <SidebarItemTooltip tooltip="پیام‌های مستقیم">
         {(triggerRef) => (
           <SidebarAvatar
             as="button"

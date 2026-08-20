@@ -1,9 +1,10 @@
 import React, { ComponentProps, MutableRefObject, ReactNode } from 'react';
-import { Box, Header, Line, Scroll, Text, as } from 'folds';
+import { Box, Header, Icon, IconButton, Icons, Line, Scroll, Text, as } from 'folds';
 import classNames from 'classnames';
 import { ContainerColor } from '../../styles/ContainerColor.css';
 import * as css from './style.css';
 import { ScreenSize, useScreenSizeContext } from '../../hooks/useScreenSize';
+import { BackRouteHandler } from '../BackRouteHandler';
 
 type PageRootProps = {
   nav: ReactNode;
@@ -14,13 +15,31 @@ export function PageRoot({ nav, children }: PageRootProps) {
   const screenSize = useScreenSizeContext();
 
   return (
-    <Box grow="Yes" className={ContainerColor({ variant: 'Background' })}>
+    <Box
+      grow="Yes"
+      className={classNames(ContainerColor({ variant: 'Background' }), css.PageRoot)}
+    >
       {nav}
       {screenSize !== ScreenSize.Mobile && (
         <Line variant="Background" size="300" direction="Vertical" />
       )}
       {children}
     </Box>
+  );
+}
+
+export function PageBackButton() {
+  const screenSize = useScreenSizeContext();
+  if (screenSize !== ScreenSize.Mobile) return null;
+
+  return (
+    <BackRouteHandler>
+      {(onBack) => (
+        <IconButton onClick={onBack} variant="Surface" size="300" radii="Pill" aria-label="بازگشت">
+          <Icon size="200" src={Icons.ArrowRight} />
+        </IconButton>
+      )}
+    </BackRouteHandler>
   );
 }
 
@@ -81,7 +100,7 @@ export const Page = as<'div'>(({ className, ...props }, ref) => (
   <Box
     grow="Yes"
     direction="Column"
-    className={classNames(ContainerColor({ variant: 'Surface' }), className)}
+    className={classNames(ContainerColor({ variant: 'Surface' }), css.PageRoot, className)}
     {...props}
     ref={ref}
   />

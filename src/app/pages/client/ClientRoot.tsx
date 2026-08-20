@@ -64,7 +64,7 @@ function ClientRootOptions({ mx }: { mx: MatrixClient }) {
       style={{
         position: 'absolute',
         top: config.space.S100,
-        right: config.space.S100,
+        insetInlineStart: config.space.S100,
       }}
       variant="Background"
       fill="None"
