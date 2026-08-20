@@ -85,7 +85,8 @@ export const MessageBase = recipe({
     {
       marginTop: SpacingVar,
       padding: `${config.space.S100} ${config.space.S200} ${config.space.S100} ${config.space.S400}`,
-      borderRadius: `0 ${config.radii.R400} ${config.radii.R400} 0`,
+      paddingInline: `${config.space.S400} ${config.space.S200}`,
+      borderRadius: config.radii.R400,
     },
   ],
   variants: {
@@ -137,10 +138,16 @@ export const BubbleBefore = style([ModernBefore]);
 
 export const BubbleContent = style({
   maxWidth: toRem(800),
-  padding: config.space.S200,
+  padding: `${config.space.S200} ${config.space.S300}`,
   backgroundColor: color.SurfaceVariant.Container,
   color: color.SurfaceVariant.OnContainer,
-  borderRadius: config.radii.R400,
+  borderRadius: `${config.radii.R500} ${config.radii.R500} ${config.radii.R500} ${config.radii.R400}`,
+  boxShadow: `0 1px 2px ${color.Other.Shadow}`,
+  '@media': {
+    'screen and (max-width: 750px)': {
+      maxWidth: '92%',
+    },
+  },
 });
 
 export const Username = style({

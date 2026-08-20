@@ -1,14 +1,32 @@
 import { style } from '@vanilla-extract/css';
 import { DefaultReset, color, config, toRem } from 'folds';
 
+export const PageRoot = style({
+  minWidth: 0,
+  minHeight: 0,
+  width: '100%',
+  overflow: 'hidden',
+});
+
 export const PageNav = style({
-  width: toRem(256),
+  width: toRem(280),
+  minWidth: 0,
+  '@media': {
+    'screen and (max-width: 750px)': {
+      width: '100%',
+    },
+  },
 });
 
 export const PageNavHeader = style({
-  padding: `0 ${config.space.S200} 0 ${config.space.S300}`,
+  paddingInline: `${config.space.S300} ${config.space.S200}`,
   flexShrink: 0,
   borderBottomWidth: 1,
+  '@media': {
+    'screen and (max-width: 750px)': {
+      minHeight: toRem(56),
+    },
+  },
 
   selectors: {
     'button&': {

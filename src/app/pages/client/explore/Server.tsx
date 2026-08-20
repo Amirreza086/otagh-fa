@@ -31,7 +31,13 @@ import FocusTrap from 'focus-trap-react';
 import { useAtomValue } from 'jotai';
 import { useQuery } from '@tanstack/react-query';
 import { MatrixClient, Method, RoomType } from 'matrix-js-sdk';
-import { Page, PageContent, PageContentCenter, PageHeader } from '../../../components/page';
+import {
+  Page,
+  PageBackButton,
+  PageContent,
+  PageContentCenter,
+  PageHeader,
+} from '../../../components/page';
 import { useMatrixClient } from '../../../hooks/useMatrixClient';
 import { RoomTopicViewer } from '../../../components/room-topic-viewer';
 import { RoomCard, RoomCardBase, RoomCardGrid } from '../../../components/room-card';
@@ -285,7 +291,7 @@ function LimitButton({ limit, onLimitChange }: LimitButtonProps) {
           <Menu variant="Surface">
             <Box direction="Column" gap="400" style={{ padding: config.space.S300 }}>
               <Box direction="Column" gap="100">
-                <Text size="L400">Presets</Text>
+                <Text size="L400">پیش‌فرض‌ها</Text>
                 <Box gap="100" wrap="Wrap">
                   <Chip variant="SurfaceVariant" onClick={() => setLimit('24')} radii="Pill">
                     <Text size="T200">24</Text>
@@ -331,7 +337,7 @@ function LimitButton({ limit, onLimitChange }: LimitButtonProps) {
         variant="SurfaceVariant"
         after={<Icon size="100" src={Icons.ChevronBottom} />}
       >
-        <Text size="T200" truncate>{`Page Limit: ${limit}`}</Text>
+        <Text size="T200" truncate>{`محدودیت صفحه: ${limit}`}</Text>
       </Chip>
     </PopOut>
   );
@@ -469,12 +475,13 @@ export function PublicRooms() {
       <PageHeader>
         {isSearch ? (
           <>
-            <Box grow="Yes" basis="No">
+            <Box grow="Yes" basis="No" alignItems="Center" gap="200">
+              <PageBackButton />
               <Chip
                 size="500"
                 variant="Surface"
                 radii="Pill"
-                before={<Icon size="100" src={Icons.ArrowLeft} />}
+                before={<Icon size="100" src={Icons.ArrowRight} />}
                 onClick={handleSearchClear}
               >
                 <Text size="T300">{server}</Text>
@@ -484,17 +491,20 @@ export function PublicRooms() {
             <Box grow="No" justifyContent="Center" alignItems="Center" gap="200">
               <Icon size="400" src={Icons.Search} />
               <Text size="H3" truncate>
-                جست و جو
+                جست‌وجو
               </Text>
             </Box>
             <Box grow="Yes" />
           </>
         ) : (
-          <Box grow="Yes" justifyContent="Center" alignItems="Center" gap="200">
-            <Icon size="400" src={Icons.Category} />
-            <Text size="H3" truncate>
-              {server}
-            </Text>
+          <Box grow="Yes" alignItems="Center" gap="200">
+            <PageBackButton />
+            <Box grow="Yes" justifyContent="Center" alignItems="Center" gap="200">
+              <Icon size="400" src={Icons.Category} />
+              <Text size="H3" truncate>
+                {server}
+              </Text>
+            </Box>
           </Box>
         )}
       </PageHeader>
@@ -514,7 +524,7 @@ export function PublicRooms() {
                 <Box direction="Column" gap="400">
                   <Box direction="Column" gap="300">
                     {isSearch ? (
-                      <Text size="H4">{`Results for "${serverSearchParams.term}"`}</Text>
+                      <Text size="H4">{`نتایج برای «${serverSearchParams.term}»`}</Text>
                     ) : (
                       <Text size="H4">انجمن های محبوب</Text>
                     )}

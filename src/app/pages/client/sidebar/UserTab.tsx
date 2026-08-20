@@ -33,7 +33,7 @@ export function UserTab() {
     const onDisplayNameChange: UserEventHandlerMap[UserEvent.DisplayName] = (event, myUser) => {
       setProfile((cp) => ({
         ...cp,
-        avatar_url: myUser.displayName,
+        displayname: myUser.displayName,
       }));
     };
     mx.getProfileInfo(userId).then((info) => setProfile(() => ({ ...info })));
@@ -47,7 +47,7 @@ export function UserTab() {
 
   return (
     <SidebarItem>
-      <SidebarItemTooltip tooltip="User Settings">
+      <SidebarItemTooltip tooltip="تنظیمات کاربر">
         {(triggerRef) => (
           <SidebarAvatar as="button" ref={triggerRef} onClick={() => openSettings()}>
             <UserAvatar

@@ -24,7 +24,13 @@ import {
 } from 'matrix-js-sdk';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { HTMLReactParserOptions } from 'html-react-parser';
-import { Page, PageContent, PageContentCenter, PageHeader } from '../../../components/page';
+import {
+  Page,
+  PageBackButton,
+  PageContent,
+  PageContentCenter,
+  PageHeader,
+} from '../../../components/page';
 import { useMatrixClient } from '../../../hooks/useMatrixClient';
 import { getMxIdLocalPart, isRoomId, isUserId } from '../../../utils/matrix';
 import { InboxNotificationsPathSearchParams } from '../../paths';
@@ -550,11 +556,14 @@ export function Notifications() {
   return (
     <Page>
       <PageHeader>
-        <Box grow="Yes" justifyContent="Center" alignItems="Center" gap="200">
-          <Icon size="400" src={Icons.Message} />
-          <Text size="H3" truncate>
-            اعلانات پیام ها
-          </Text>
+        <Box grow="Yes" alignItems="Center" gap="200">
+          <PageBackButton />
+          <Box grow="Yes" justifyContent="Center" alignItems="Center" gap="200">
+            <Icon size="400" src={Icons.Message} />
+            <Text size="H3" truncate>
+              اعلان‌های پیام
+            </Text>
+          </Box>
         </Box>
       </PageHeader>
 
@@ -565,7 +574,7 @@ export function Notifications() {
               <Box direction="Column" gap="200">
                 <Box ref={scrollTopAnchorRef} direction="Column" gap="100">
                   <span data-spacing-node />
-                  <Text size="L400">Filter</Text>
+                  <Text size="L400">فیلتر</Text>
                   <Box gap="200">
                     <Chip
                       onClick={() => setOnlyHighlighted(false)}

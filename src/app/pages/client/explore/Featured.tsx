@@ -7,8 +7,10 @@ import { allRoomsAtom } from '../../../state/room-list/roomList';
 import { RoomSummaryLoader } from '../../../components/RoomSummaryLoader';
 import {
   Page,
+  PageBackButton,
   PageContent,
   PageContentCenter,
+  PageHeader,
   PageHero,
   PageHeroSection,
 } from '../../../components/page';
@@ -24,6 +26,17 @@ export function FeaturedRooms() {
 
   return (
     <Page>
+      <PageHeader>
+        <Box grow="Yes" alignItems="Center" gap="200">
+          <PageBackButton />
+          <Box grow="Yes" justifyContent="Center" alignItems="Center" gap="200">
+            <Icon size="400" src={Icons.Bulb} />
+            <Text size="H3" truncate>
+              ویژه
+            </Text>
+          </Box>
+        </Box>
+      </PageHeader>
       <Box grow="Yes">
         <Scroll hideTrack visibility="Hover">
           <PageContent>

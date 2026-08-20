@@ -6,6 +6,14 @@ export const CardGrid = style({
   display: 'grid',
   gridTemplateColumns: 'repeat(3, 1fr)',
   gap: config.space.S400,
+  '@media': {
+    'screen and (max-width: 1124px)': {
+      gridTemplateColumns: 'repeat(2, 1fr)',
+    },
+    'screen and (max-width: 750px)': {
+      gridTemplateColumns: '1fr',
+    },
+  },
 });
 
 export const RoomCardBase = style([

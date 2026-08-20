@@ -3,16 +3,30 @@ import { recipe, RecipeVariants } from '@vanilla-extract/recipes';
 import { color, config, DefaultReset, Disabled, FocusOutline, toRem } from 'folds';
 import { ContainerColor } from '../../styles/ContainerColor.css';
 
+const MOBILE = 'screen and (max-width: 750px)';
+
 export const Sidebar = style([
   DefaultReset,
   {
-    width: toRem(66),
+    width: toRem(72),
     backgroundColor: color.Background.Container,
-    borderRight: `${config.borderWidth.B300} solid ${color.Background.ContainerLine}`,
-
+    borderInlineEnd: `${config.borderWidth.B300} solid ${color.Background.ContainerLine}`,
     display: 'flex',
     flexDirection: 'column',
     color: color.Background.OnContainer,
+    '@media': {
+      [MOBILE]: {
+        width: '100%',
+        minHeight: toRem(64),
+        flexDirection: 'row',
+        alignItems: 'stretch',
+        borderInlineEnd: 'none',
+        borderTop: `${config.borderWidth.B300} solid ${color.Background.ContainerLine}`,
+        paddingBottom: 'env(safe-area-inset-bottom, 0px)',
+        boxShadow: `0 -8px 24px ${color.Other.Shadow}`,
+        zIndex: 20,
+      },
+    },
   },
 ]);
 
@@ -26,6 +40,15 @@ export const SidebarStack = style([
     alignItems: 'center',
     gap: config.space.S300,
     padding: `${config.space.S300} 0`,
+    '@media': {
+      [MOBILE]: {
+        width: 'auto',
+        height: '100%',
+        flexDirection: 'row',
+        padding: `0 ${config.space.S200}`,
+        gap: config.space.S200,
+      },
+    },
   },
 ]);
 
@@ -49,7 +72,7 @@ export const DropTarget = style({
       content: '',
       display: 'block',
       position: 'absolute',
-      left: toRem(0),
+      insetInlineStart: toRem(0),
       width: '100%',
       height: config.borderWidth.B700,
       backgroundColor: color.Success.Main,
@@ -79,20 +102,48 @@ export const SidebarItem = recipe({
         '&:hover': {
           transform: `translateX(${toRem(PUSH_X)})`,
         },
+        '[dir=rtl] &:hover': {
+          transform: `translateX(-${toRem(PUSH_X)})`,
+        },
         '&::before': {
           content: '',
           display: 'none',
           position: 'absolute',
-          left: toRem(-11.5 - PUSH_X),
+          insetInlineStart: toRem(-12 - PUSH_X),
           width: toRem(3 + PUSH_X),
           height: toRem(16),
-          borderRadius: `0 ${toRem(4)} ${toRem(4)} 0`,
-          background: 'CurrentColor',
+          borderRadius: toRem(4),
+          background: color.Primary.Main,
           transition: 'height 200ms linear',
         },
         '&:hover::before': {
           display: 'block',
           width: toRem(3),
+        },
+      },
+      '@media': {
+        [MOBILE]: {
+          minWidth: toRem(48),
+          minHeight: toRem(48),
+          selectors: {
+            '&:hover': {
+              transform: 'none',
+            },
+            '[dir=rtl] &:hover': {
+              transform: 'none',
+            },
+            '&::before': {
+              display: 'none',
+              insetInlineStart: '50%',
+              top: toRem(4),
+              width: toRem(16),
+              height: toRem(3),
+              transform: 'translateX(-50%)',
+            },
+            '&:hover::before': {
+              display: 'none',
+            },
+          },
         },
       },
     },
@@ -109,6 +160,20 @@ export const SidebarItem = recipe({
           },
           '&:hover::before': {
             width: toRem(3 + PUSH_X),
+          },
+        },
+        '@media': {
+          [MOBILE]: {
+            selectors: {
+              '&::before': {
+                display: 'block',
+                width: toRem(18),
+                height: toRem(3),
+              },
+              '&:hover::before': {
+                width: toRem(18),
+              },
+            },
           },
         },
       },
@@ -131,11 +196,11 @@ export const SidebarItemBadge = recipe({
     hasCount: {
       true: {
         top: toRem(-6),
-        left: toRem(-6),
+        insetInlineEnd: toRem(-6),
       },
       false: {
         top: toRem(-2),
-        left: toRem(-2),
+        insetInlineEnd: toRem(-2),
       },
     },
   },
@@ -233,7 +298,7 @@ export const SidebarFolderDropTarget = recipe({
     width: '100%',
     height: toRem(8),
     position: 'absolute',
-    left: 0,
+    insetInlineStart: 0,
   },
   variants: {
     position: {

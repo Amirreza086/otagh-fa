@@ -259,7 +259,23 @@ export const createRouter = (clientConfig: ClientConfig, screenSize: ScreenSize)
           <Route path={_INVITES_PATH} element={<Invites />} />
         </Route>
       </Route>
-      <Route path="/*" element={<p>صفحه پیدا نشد.</p>} />
+      <Route
+        path="/*"
+        element={
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              height: '100%',
+              padding: 24,
+              textAlign: 'center',
+            }}
+          >
+            <p>صفحه پیدا نشد.</p>
+          </div>
+        }
+      />
     </Route>
   );
 
